@@ -1,0 +1,60 @@
+# =====================================================================
+#  Supabase uyanık tutma (ücretsiz plan)
+#  Ücretsiz plandaki Supabase projesi bir hafta boyunca yeterli veritabanı
+#  etkinliği görmezse DURAKLATILIR; o zaman sitelerdeki randevu formu ve
+#  panel çalışmaz (site açılır, formlar WhatsApp'a yönlendirir).
+#  Bu iş her gün iki kez veritabanına çok hafif bir istek atar.
+#
+#  Kurulum (README > "Supabase uyku"):
+#   1) Bu dosyayı GitHub deposunun KÖKÜNDEKİ .github/workflows/ klasörüne kopyalayın
+#      (GitHub > Add file > Create new file > .github/workflows/supabase-uyanik.yml).
+#   2) Depo > Settings > Secrets and variables > Actions > New repository secret:
+#        SUPABASE_URL       = https://xxxx.supabase.co
+#        SUPABASE_ANON_KEY  = anon / publishable anahtar (service_role DEĞİL)
+#   3) Actions sekmesinde "Supabase uyanık" > "Run workflow" ile bir kez elle deneyin.
+#  Not: Herkese açık (public) depoda 60 gün commit olmazsa GitHub zamanlanmış
+#  işleri kapatır; depoyu PRIVATE açın.
+# =====================================================================
+name: Supabase uyanık
+
+on:
+  schedule:
+    # UTC; Türkiye saatiyle 09:17 ve 21:17
+    - cron: "17 6,18 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Veritabanına hafif istek
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -u
+          if [ -z "${SUPABASE_URL}" ] || [ -z "${SUPABASE_ANON_KEY}" ]; then
+            echo "::error::SUPABASE_URL ve SUPABASE_ANON_KEY secret'larını ekleyin (README > Supabase uyku)."
+            exit 1
+          fi
+          URL="${SUPABASE_URL%/}"
+          for deneme in 1 2 3; do
+            # sema_surumu(): veritabanında 'select 3' çalıştırır (kişisel veri yok).
+            # schema.sql eskiyse bu fonksiyon yoktur; o durumda site_verisi('-') denenir.
+            KOD=$(curl -sS -o cevap.txt -w '%{http_code}' -X POST "$URL/rest/v1/rpc/sema_surumu" \
+              -H "apikey: ${SUPABASE_ANON_KEY}" -H "Content-Type: application/json" -d '{}' || echo 000)
+            if [ "$KOD" = "404" ]; then
+              KOD=$(curl -sS -o cevap.txt -w '%{http_code}' -X POST "$URL/rest/v1/rpc/site_verisi" \
+                -H "apikey: ${SUPABASE_ANON_KEY}" -H "Content-Type: application/json" -d '{"p_slug":"-"}' || echo 000)
+            fi
+            echo "Deneme $deneme: HTTP $KOD"
+            if [ "$KOD" -ge 200 ] && [ "$KOD" -lt 300 ]; then echo "Supabase uyanık."; exit 0; fi
+            sleep 20
+          done
+          echo "::error::Supabase yanıt vermedi (HTTP $KOD). Proje duraklatılmış olabilir: Supabase panelinden 'Resume project' deyin."
+          cat cevap.txt || true
+          exit 1

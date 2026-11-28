@@ -1,0 +1,4 @@
+/* firin: yerel yazı tipleri (SIL OFL 1.1, lisanslar bu klasörde OFL-*.txt). Latin + Türkçe karakterler. */
+@font-face{font-family:"Lora";src:url("./Lora-VF.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Lora";src:url("./Lora-Italic-VF.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("./DMSans-VF.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}

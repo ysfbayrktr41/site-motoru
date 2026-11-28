@@ -1,0 +1,3 @@
+/* kafe: yerel yazı tipleri (SIL OFL 1.1, lisanslar bu klasörde OFL-*.txt). Latin + Türkçe karakterler. */
+@font-face{font-family:"Bricolage Grotesque";src:url("./BricolageGrotesque-Regular.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("./BricolageGrotesque-Bold.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}

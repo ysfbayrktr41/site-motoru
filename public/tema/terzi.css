@@ -1,0 +1,136 @@
+/* ---- terzi teması ---- */
+:root{
+  --lacivert:#22305A;  /* denim lacivert */
+  --lacivert-2:#2E3F72;
+  --mezura:#EDC55A;    /* mezura sarısı */
+  --tebesir:#F8F8F5;   /* tebeşir beyazı */
+  --kirmizi:#B5322F;   /* teyel ipliği */
+  --murekkep:#1B2340;
+  --odak:#22305A;
+}
+body{font-family:"Outfit",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--murekkep);background:var(--tebesir)}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;font-weight:700;line-height:1.05}
+h2{font-size:clamp(2rem,7vw,3rem)}
+
+.ust{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1.25rem,5vw,4rem);background:var(--lacivert);color:#fff}
+.marka{display:inline-flex;align-items:center;gap:.5rem;font-family:"IBM Plex Serif",serif;font-weight:700;font-size:1.1rem;text-decoration:none}
+.marka [data-icon]{color:var(--mezura)}
+.ust-tel{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:600;color:var(--mezura)}
+.ust-tel span:last-child{display:none}
+@media(min-width:700px){.ust-tel span:last-child{display:inline}}
+
+/* kumaş dokusu: denim çapraz örgü */
+.hero{background-color:var(--lacivert);color:#fff;padding:3.5rem clamp(1.25rem,5vw,4rem) 3.5rem;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.08) 0 1px,transparent 1px 5px)}
+.hero.has-gorsel{background-image:linear-gradient(90deg,rgba(34,48,90,.95) 30%,rgba(34,48,90,.55)),var(--gorsel);background-size:cover}
+.hero-ic{max-width:860px;position:relative;padding:2rem 0 0}
+.alt-baslik{font-family:"IBM Plex Serif",serif;font-style:italic;font-size:1.2rem;color:var(--mezura)}
+.hero h1{font-size:clamp(3.8rem,16vw,8.5rem);letter-spacing:-.025em;margin:.4rem 0 1rem}
+.slogan{font-size:1.15rem;max-width:44ch;color:#dde3f2}
+.butonlar{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;padding:.75rem 1.4rem;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s}
+.btn-sari{background:var(--mezura);color:var(--murekkep)}
+.btn-sari:hover{background:#f5d47a}
+.btn-cizgi{box-shadow:inset 0 0 0 2px #fff;color:#fff}
+.btn-cizgi:hover{background:rgba(255,255,255,.1)}
+.btn-lacivert{background:var(--lacivert);color:#fff}
+.btn-lacivert:hover{background:var(--lacivert-2)}
+.hero-bilgi{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.75rem;font-size:.95rem;color:#dde3f2}
+.rozet .puan-yildiz{color:var(--mezura)}
+.is-acik .durum-nokta{background:#7BE0A0}
+.is-kapali .durum-nokta{background:#FF8A80}
+
+/* mezura — sayfanın imzası */
+.mezura{background:var(--mezura);height:58px;overflow:hidden;border-top:2px solid #c9a23e;border-bottom:2px solid #c9a23e;position:relative}
+.mezura-serit{height:100%;display:flex;
+  background:
+    repeating-linear-gradient(90deg,var(--murekkep) 0 1.5px,transparent 1.5px 100px) 0 0/100px 26px repeat-x,
+    repeating-linear-gradient(90deg,var(--murekkep) 0 1px,transparent 1px 50px) 0 0/50px 18px repeat-x,
+    repeating-linear-gradient(90deg,var(--murekkep) 0 1px,transparent 1px 10px) 0 0/10px 10px repeat-x;
+  animation:kay 40s linear infinite;width:calc(100% + 1000px)}
+.mezura-serit span{flex:none;width:100px;padding:28px 0 0 4px;font-weight:700;font-size:.9rem;color:var(--murekkep);font-variant-numeric:tabular-nums}
+@keyframes kay{to{transform:translateX(-1000px)}}
+
+.one-cikan{list-style:none;padding:3rem clamp(1.25rem,5vw,4rem) 0;display:grid;gap:1rem;max-width:1200px;margin:0 auto}
+@media(min-width:800px){.one-cikan{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
+.one-cikan li{background:#fff;padding:1.25rem 1.4rem;border-radius:12px;outline:2px dashed var(--kirmizi);outline-offset:-8px}
+.one-cikan h3{font-size:1.3rem;color:var(--lacivert)}
+.one-cikan p{color:#4a5374;margin-top:.25rem}
+
+.fiyatlar{padding:4rem clamp(1.25rem,5vw,4rem);max-width:1200px;margin:0 auto}
+.aciklama{margin:.8rem 0 2rem;max-width:58ch;color:#4a5374}
+.fiyat-liste{display:grid;gap:2.25rem}
+@media(min-width:860px){.fiyat-liste{grid-template-columns:1fr 1fr;column-gap:4rem}}
+.grup h3{font-size:1.45rem;font-style:italic;font-weight:500;color:var(--kirmizi);display:flex;align-items:center;gap:.75rem}
+.grup h3::after{content:"";flex:1;border-top:2px dashed rgba(181,50,47,.45)}
+.grup ul{list-style:none;padding:0;margin-top:.5rem}
+.grup li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.75rem 0;border-bottom:1px solid #e3e5ec}
+.grup .ad{font-weight:600}
+.grup .f{font-family:"IBM Plex Serif",serif;font-weight:700;font-size:1.15rem;color:var(--lacivert);white-space:nowrap}
+.grup small{grid-column:1/-1;color:#5d6688;font-size:.88rem}
+
+.sor{padding:0 clamp(1rem,5vw,4rem) 4rem}
+.sor-kart{max-width:760px;margin:0 auto;background:#fff;border-radius:18px;padding:clamp(1.5rem,5vw,3rem);border:2px solid var(--lacivert);box-shadow:8px 8px 0 var(--mezura)}
+.sor-kart > p{margin:.7rem 0 1.75rem;color:#4a5374}
+.form{display:grid;gap:1rem}
+@media(min-width:640px){.form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1}}
+.form label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}
+.form input,.form select{width:100%;min-height:50px;padding:.6rem .85rem;border:1.5px solid #c6cbe0;border-radius:10px;background:var(--tebesir)}
+.form input:focus,.form select:focus{border-color:var(--lacivert)}
+
+.konum{display:grid;gap:2rem;padding:4rem clamp(1.25rem,5vw,4rem);background:#fff;border-top:2px dashed #c6cbe0}
+@media(min-width:900px){.konum{grid-template-columns:.9fr 1.1fr;column-gap:3.5rem;align-items:start}}
+address{font-style:normal;display:flex;gap:.5rem;margin:1.25rem 0 .75rem}
+.durum-satir{font-weight:700}
+.konum .is-acik .durum-nokta{background:#1F8A5B}
+.konum .is-kapali .durum-nokta{background:var(--kirmizi)}
+.saatler li{border-bottom:1px solid #e3e5ec}
+.saatler li.bugun{font-weight:700;color:var(--lacivert);border-bottom:2px solid var(--mezura)}
+.bugun-etiket{font-size:.8rem;margin-left:.3rem;color:var(--kirmizi)}
+.konum .btn{margin-top:1.5rem}
+.konum .harita{border-radius:14px;outline:2px dashed var(--lacivert);outline-offset:6px}
+
+.alt{background:var(--lacivert);color:#dde3f2;padding:3rem clamp(1.25rem,5vw,4rem);display:grid;gap:.4rem}
+.alt a{text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
+.alt-ad{font-family:"IBM Plex Serif",serif;font-weight:700;font-size:1.6rem;color:#fff}
+.kucuk{font-size:.85rem;opacity:.7;margin-top:.75rem}
+.altbar{background:var(--lacivert);color:#fff;border-top:4px solid var(--mezura)}
+.altbar a:nth-child(2){background:var(--mezura);color:var(--murekkep)}
+
+
+/* ---- site motoru ekleri: terzi ---- */
+.sor-kart,.rz-sayfa{--rz-cizgi:#c6cbe0;--rz-zemin:var(--tebesir);--rz-secili:var(--lacivert);--rz-secili-metin:#fff;--rz-girdi-zemin:var(--tebesir);--rz-radius:10px}
+.prova .sor-kart{box-shadow:8px 8px 0 var(--kirmizi)}
+.prova .sor-kart h2::after{content:"";display:block;width:5rem;margin-top:.6rem;border-top:2px dashed var(--kirmizi)}
+.rz-sayfa{--rzs-zemin:var(--tebesir);--rzs-metin:var(--murekkep);--rzs-ust-zemin:var(--lacivert);--rzs-ust-metin:#fff;--rzs-kart:#fff;--rzs-kart-radius:18px;--rzs-baslik-font:"IBM Plex Serif",Georgia,serif}
+.rz-kart{border:2px solid var(--lacivert);box-shadow:8px 8px 0 var(--mezura)}
+.rz-baslik{color:var(--lacivert)}
+.rz-ust-tel{color:var(--mezura)}
+
+
+/* =====================================================================
+   İMZA: mezura. Sayfanın tepesinde ince bir mezura, okudukça açılır
+   (kaydırma göstergesi); hero'nun üstündeki teyel dikişi iğneyle soldan
+   sağa dikilir; ortadaki mezura şeridi kaydırırken yanınızdan çekilir.
+   Hareket fiili: "teyel gibi ilerler" — düz, sabit hızlı, telaşsız.
+   ===================================================================== */
+.dikis{position:absolute;left:0;right:0;top:-6px;height:14px;overflow:hidden;pointer-events:none}
+.dikis-ic{position:absolute;inset:0}
+.dikis-ic::before{content:"";position:absolute;left:0;right:14px;top:5px;border-top:2px dashed rgba(237,197,90,.6)}
+.dikis-ic::after{content:"";position:absolute;right:0;top:4px;width:16px;height:4px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#c9cfdc,#fff);clip-path:polygon(0 50%,30% 0,100% 30%,100% 70%,30% 100%)}
+.mezura-ilerleme{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .dikis-ic{animation:teyel 1.6s .2s cubic-bezier(.45,.05,.35,1) backwards}
+  @supports (animation-timeline:scroll()){
+    .mezura-ilerleme{display:block;position:fixed;left:0;right:0;top:0;height:6px;z-index:70;transform-origin:0 50%;
+      background:repeating-linear-gradient(90deg,var(--murekkep) 0 1px,transparent 1px 10px) 0 0/10px 3px repeat-x,var(--mezura);
+      box-shadow:0 1px 0 #c9a23e;animation:ilerle linear both;animation-timeline:scroll(root)}
+    .mezura-serit{animation:kay linear both;animation-timeline:view();animation-range:cover}
+  }
+}
+@keyframes teyel{from{transform:translateX(-100%)}}
+@keyframes ilerle{from{transform:scaleX(0)}}
+@media (hover:hover) and (pointer:fine){
+  .one-cikan li{transition:translate .35s var(--e-cik),outline-offset .35s var(--e-cik)}
+  .one-cikan li:hover{translate:0 -3px;outline-offset:-5px}
+}

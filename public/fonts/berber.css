@@ -1,0 +1,9 @@
+/* berber: yerel yazı tipleri (SIL OFL 1.1, lisanslar bu klasörde OFL-*.txt). Latin + Türkçe karakterler. */
+@font-face{font-family:"Anton";src:url("./Anton-Regular.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Big Shoulders";src:url("./BigShoulders-Regular.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:"Big Shoulders";src:url("./BigShoulders-Bold.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("./FiraSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("./FiraSans-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("./FiraSans-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("./FiraSans-Bold.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("./FiraSans-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}

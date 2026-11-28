@@ -1,0 +1,35 @@
+{
+  "name": "site-motoru",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kocaeli işletme siteleri: tek kod tabanı, kategoriye göre tema, panel ve online randevu. Statik çıktı (out/) her hostingde çalışır.",
+  "scripts": {
+    "predev": "node scripts/tema-sec.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/tema-sec.mjs",
+    "build": "next build",
+    "postbuild": "node scripts/seo-dosyalari.mjs",
+    "lint": "next lint",
+    "pretypecheck": "node scripts/tema-sec.mjs",
+    "typecheck": "tsc --noEmit",
+    "ornek": "node scripts/ornek-sec.mjs",
+    "onizle": "npx --yes serve@14.2.4 out"
+  },
+  "dependencies": {
+    "next": "^15.5.29",
+    "react": "19.1.5",
+    "react-dom": "19.1.5"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.1",
+    "@types/node": "22.18.0",
+    "@types/react": "19.1.12",
+    "@types/react-dom": "19.1.9",
+    "eslint": "9.35.0",
+    "eslint-config-next": "15.5.9",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=18.18"
+  }
+}

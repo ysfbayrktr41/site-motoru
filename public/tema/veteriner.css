@@ -1,0 +1,139 @@
+/* ---- veteriner teması: aşı karnesi ----
+   Hero'da mor mürekkeple kaşelenmiş bir aşı karnesi. Orman yeşili,
+   hardal, karne kâğıdı. Yuvarlak hatlı Fredoka + okunaklı Atkinson. */
+:root{
+  --orman:#1F3B2D;    /* orman yeşili — ana zemin */
+  --orman-2:#2A4E3C;
+  --hardal:#E3B23C;   /* karne kapağı / butonlar */
+  --karne:#FFF6DF;    /* karne kâğıdı */
+  --muhur:#7A3E8E;    /* kaşe mürekkebi */
+  --cim:#E6EED9;      /* açık yüzey */
+  --murekkep:#1E2420;
+  --odak:#E3B23C;
+}
+body{font-family:"Fira Sans",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--murekkep);background:#FFFDF6}
+h1,h2,h3{font-family:"Outfit",system-ui,sans-serif;font-weight:600;line-height:1.02}
+h2{font-size:clamp(2rem,7vw,3.1rem);color:var(--orman)}
+
+.acil-serit{display:flex;justify-content:center;align-items:center;gap:.5rem;padding:.55rem 1rem;background:var(--hardal);color:var(--murekkep);text-decoration:none;font-size:.95rem;text-align:center}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1.25rem,5vw,4rem);background:var(--orman);color:var(--karne)}
+.marka{display:inline-flex;align-items:center;gap:.5rem;font-family:"Outfit",sans-serif;font-weight:600;font-size:1.35rem;text-decoration:none}
+.marka [data-icon]{color:var(--hardal)}
+.ust nav{display:none;gap:1.75rem}
+.ust nav a{text-decoration:none;opacity:.9}
+.ust nav a:hover{opacity:1}
+.ust-tel{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:700;color:var(--hardal)}
+.ust-tel span:last-child{display:none}
+@media(min-width:820px){.ust nav{display:flex}.ust-tel span:last-child{display:inline}}
+
+.hero{position:relative;background:var(--orman);color:var(--karne);display:grid;gap:3rem;padding:2.5rem clamp(1.25rem,5vw,4rem) 4.5rem;align-items:center;overflow:hidden;
+  background-image:radial-gradient(circle at 20% 30%,rgba(227,178,60,.08) 0 2px,transparent 3px);background-size:38px 38px}
+.hero.has-gorsel{background-image:linear-gradient(rgba(31,59,45,.9),rgba(31,59,45,.8)),var(--gorsel);background-size:cover;background-position:center}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;padding-top:4rem;padding-bottom:5rem}}
+.rozet{color:var(--karne);font-size:.95rem}
+.rozet .puan-yildiz{color:var(--hardal)}
+.hero h1{display:flex;flex-direction:column;margin:1.1rem 0 1.1rem}
+.hero h1 span{font-size:clamp(3.4rem,13vw,7.5rem);letter-spacing:-.02em;line-height:.92}
+.hero h1 small{font-family:"Fira Sans",sans-serif;font-weight:700;font-size:clamp(1rem,3vw,1.25rem);color:var(--hardal);margin-top:.75rem}
+.slogan{font-size:1.15rem;max-width:42ch;color:#e3e9de}
+.butonlar{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;padding:.75rem 1.45rem;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s}
+.btn-hardal{background:var(--hardal);color:var(--murekkep)}
+.btn-hardal:hover{background:#EEC35C}
+.btn-cizgi{box-shadow:inset 0 0 0 2px var(--karne);color:var(--karne)}
+.btn-cizgi:hover{background:rgba(255,246,223,.1)}
+.btn-orman{background:var(--orman);color:var(--karne)}
+.btn-orman:hover{background:var(--orman-2)}
+.hero-durum{margin-top:1.4rem;font-size:.95rem;color:#e3e9de}
+.is-acik .durum-nokta{background:#8FE3A2}
+.is-kapali .durum-nokta{background:#FF8A80}
+
+/* aşı karnesi — sayfanın imzası */
+.karne{justify-self:center;width:100%;max-width:410px;background:var(--karne);color:var(--murekkep);border-radius:6px 16px 16px 6px;padding:1.25rem 1.5rem 1rem;
+  border-top:16px solid var(--hardal);box-shadow:-8px 0 0 -2px #d9c48e,0 26px 50px rgba(0,0,0,.35);transform:rotate(2.5deg)}
+.karne-bas{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-family:"Outfit",sans-serif;font-weight:600;font-size:1.3rem;padding-bottom:.6rem;border-bottom:2px solid var(--murekkep)}
+.karne-ad{font-family:"Fira Sans",sans-serif;font-weight:400;font-size:.85rem;opacity:.7}
+.karne ul{list-style:none;padding:0;margin:0}
+.karne li{position:relative;display:grid;gap:.1rem;padding:.85rem 5.5rem .85rem 0;border-bottom:1.5px dashed #d9caa0;min-height:4.6rem;align-content:center}
+.karne li:last-child{border-bottom:0}
+.karne-asi{font-weight:700}
+.karne-not{font-size:.85rem;opacity:.7}
+.kase{position:absolute;right:.25rem;top:50%;width:70px;height:70px;margin-top:-35px;display:grid;place-items:center;align-content:center;gap:0;border:3px solid var(--muhur);border-radius:50%;color:var(--muhur);transform:rotate(var(--don,0deg));opacity:.95;mix-blend-mode:multiply;
+  box-shadow:inset 0 0 0 3px var(--karne),inset 0 0 0 4.5px var(--muhur)}
+.kase [data-icon] svg{width:1.35rem;height:1.35rem}
+.kase i{font-family:"Outfit",sans-serif;font-style:normal;font-weight:600;font-size:.66rem;line-height:1}
+
+.guven{list-style:none;margin:0;padding:1.1rem clamp(1.25rem,5vw,4rem);display:flex;flex-wrap:wrap;gap:.6rem 2rem;background:var(--cim);font-weight:700;color:var(--orman)}
+.guven li{display:inline-flex;align-items:center;gap:.45rem}
+
+.hizmetler{padding:4.5rem clamp(1.25rem,5vw,4rem)}
+.bolum-bas{max-width:62ch;margin-bottom:2.5rem}
+.bolum-bas p{margin-top:.9rem;color:#4a5a50}
+.hizmet-liste{display:grid;gap:2.5rem}
+@media(min-width:860px){.hizmet-liste{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:4rem}}
+.hizmet-grup h3{font-size:1.6rem;color:var(--orman);display:flex;align-items:center;gap:.6rem}
+.hizmet-grup h3::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--hardal);flex:none}
+.hizmet-grup ul{list-style:none;padding:0;margin:.6rem 0 0}
+.hizmet-grup li{padding:.8rem 0;border-bottom:1px solid #e9e3cf}
+.hizmet-satir{display:flex;align-items:baseline;gap:.5rem}
+.hizmet-ad{font-weight:700}
+.hizmet-satir .nokta{flex:1;border-bottom:2px dotted rgba(31,59,45,.3);transform:translateY(-4px);min-width:1rem}
+.hizmet-fiyat{font-family:"Outfit",sans-serif;font-weight:600;white-space:nowrap;color:var(--orman)}
+.hizmet-not{font-size:.92rem;color:#56645b;margin-top:.15rem}
+.hizmet-grup .rz-git{margin-top:.3rem;font-size:.9rem;font-weight:700;color:var(--muhur)}
+
+.ekip{padding:4rem clamp(1.25rem,5vw,4rem);background:var(--cim)}
+.ekip-metin{max-width:62ch;margin:.9rem 0 1.75rem}
+.ekip-liste{list-style:none;padding:0;margin:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.ekip-liste li{display:flex;gap:.75rem;align-items:center;background:#fff;border-radius:18px;padding:1rem 1.1rem}
+.ekip-liste [data-icon]{color:var(--hardal)}
+.ekip-liste [data-icon] svg{width:1.8rem;height:1.8rem}
+.ekip-liste b{display:block;font-family:"Outfit",sans-serif;font-weight:600;font-size:1.1rem;color:var(--orman)}
+.ekip-liste small{color:#56645b}
+
+.randevu{display:grid;gap:2rem;padding:4.5rem clamp(1.25rem,5vw,4rem);background:var(--orman);color:var(--karne)}
+@media(min-width:960px){.randevu{grid-template-columns:.8fr 1.2fr;column-gap:4rem;align-items:start}}
+.randevu h2{color:var(--karne)}
+.randevu-metin p{margin-top:.9rem;max-width:40ch;color:#e3e9de}
+.randevu,.rz-sayfa{--rz-cizgi:#d4c49a;--rz-zemin:#fff;--rz-secili:var(--orman);--rz-secili-metin:var(--karne);--rz-girdi-zemin:#fff;--rz-radius:12px}
+.randevu .rz,.rz-sayfa .rz{background:var(--karne);color:var(--murekkep);border-radius:6px 18px 18px 6px;border-top:12px solid var(--hardal);padding:clamp(1.25rem,4vw,2rem)}
+
+.konum{display:grid;gap:2rem;padding:4.5rem clamp(1.25rem,5vw,4rem)}
+@media(min-width:900px){.konum{grid-template-columns:.9fr 1.1fr;column-gap:3.5rem;align-items:start}}
+address{font-style:normal;display:flex;gap:.5rem;margin:1.25rem 0 .75rem}
+.durum-satir{font-weight:700}
+.konum .is-acik .durum-nokta{background:#1F8A5B}
+.konum .is-kapali .durum-nokta{background:#B23A48}
+.saatler li{border-bottom:1px solid #e9e3cf}
+.saatler li.bugun{font-weight:700;color:var(--orman)}
+.bugun-etiket{font-size:.78rem;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:var(--hardal);color:var(--murekkep)}
+.konum .btn{margin-top:1.5rem}
+.konum .harita{border-radius:24px;border:6px solid var(--cim)}
+
+.alt{background:var(--murekkep);color:#d6ddd3;padding:3rem clamp(1.25rem,5vw,4rem);display:grid;gap:.4rem}
+.alt a{text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
+.alt-ad{font-family:"Outfit",sans-serif;font-weight:600;font-size:1.6rem;color:#fff}
+.kucuk{font-size:.85rem;opacity:.7;margin-top:.75rem}
+.altbar{background:var(--orman);color:var(--karne);border-top:4px solid var(--hardal)}
+.altbar a:nth-child(2){background:var(--hardal);color:var(--murekkep)}
+
+.rz-sayfa{--rzs-zemin:#FFFDF6;--rzs-metin:var(--murekkep);--rzs-ust-zemin:var(--orman);--rzs-ust-metin:var(--karne);--rzs-kart:transparent;--rzs-kart-pad:0;--rzs-baslik-font:"Outfit",system-ui,sans-serif}
+.rz-baslik{color:var(--orman)}
+
+/* =====================================================================
+   İMZA: aşı karnesi kaşelenir. Karne masaya hafif yan konur, sonra
+   uygulanan aşıların kaşeleri sırayla basılır (mürekkep önce koyu, sonra
+   kâğıda oturur). Sakin, güven veren; döngü yok.
+   Hareket fiili: "kaşe gibi basılır" — kısa, tok.
+   ===================================================================== */
+@media (prefers-reduced-motion:no-preference){
+  .karne{animation:karne-kon 1s .15s var(--e-cik) backwards}
+  .kase{animation:kase-bas .45s cubic-bezier(.3,1.35,.5,1) backwards}
+  .karne li:nth-child(1) .kase{animation-delay:.9s}.karne li:nth-child(2) .kase{animation-delay:1.2s}.karne li:nth-child(3) .kase{animation-delay:1.5s}
+}
+@keyframes karne-kon{from{opacity:0;translate:0 40px;rotate:5deg}}
+@keyframes kase-bas{0%{opacity:0;scale:1.9}70%{opacity:1}}
+@media (hover:hover) and (pointer:fine){
+  .hizmet-liste li{transition:translate .3s var(--e-cik)}
+  .hizmet-liste li:hover{translate:4px 0}
+}

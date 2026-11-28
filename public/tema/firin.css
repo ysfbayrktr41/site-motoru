@@ -1,0 +1,56 @@
+/* ---- fırın teması: pastane temasının ekmek / simit varyantı ---- */
+@import url("pastane.css");
+
+:root{
+  --krema:#F3E3C3;      /* un serpilmiş tezgâh */
+  --ahududu:#A4471E;    /* fırın kabuğu — butonlar */
+  --kakao:#3B2A1E;      /* koyu çavdar — metin */
+  --fistik:#7E8F3C;     /* susam yeşili değil: zeytin */
+  --fistik-acik:#ECE2CC;
+  --odak:#A4471E;
+  --rz-cizgi:#e5d3b0;--rz-zemin:#fffaf0;--rz-secili:var(--ahududu);--rz-girdi-zemin:#fffaf0
+}
+.form input:not([type=radio]),.form select,.form textarea{border-color:#e5d3b0;background:#fffaf0}
+.btn-ahududu:hover{background:#86391a}
+
+/* tabak üstünde somun ve simit */
+.firin-sahne{background:radial-gradient(circle,#FFF8EA 0 58%,transparent 58.5%),repeating-conic-gradient(from 0deg,#FFF8EA 0 5deg,var(--krema) 5deg 10deg)}
+.firin-sahne.has-gorsel .ekmekler{display:none}
+.ekmekler{position:relative;width:64%;aspect-ratio:1.15}
+.somun{position:absolute;left:0;bottom:16%;width:78%;aspect-ratio:2/1.05;border-radius:50% 50% 44% 44%/62% 62% 38% 38%;
+  background:radial-gradient(ellipse at 38% 28%,#EDB56B 0,#C47A35 45%,#8E4A1C 100%);box-shadow:inset 0 -10px 14px rgba(80,35,10,.35)}
+.somun::before{content:"";position:absolute;inset:22% 14% 34%;border-radius:50%;
+  background:repeating-linear-gradient(118deg,transparent 0 17%,rgba(255,236,200,.85) 17% 20.5%,transparent 20.5% 33%)}
+.simit{position:absolute;right:0;top:0;width:50%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#F5E2B8 0 1.3px,transparent 1.8px) 0 0/8px 8px,radial-gradient(circle at 40% 35%,#D9954F,#A8612A 70%);
+  -webkit-mask:radial-gradient(circle,transparent 0 27%,#000 28% 64%,transparent 65%);mask:radial-gradient(circle,transparent 0 27%,#000 28% 64%,transparent 65%);
+  transform:rotate(-8deg)}
+.ekmekler .altlik{position:absolute;left:-12%;bottom:6%;width:124%;height:12px;border-radius:50%;background:#fff;box-shadow:0 6px 0 #e3d3b4}
+
+/* vitrinde ekmek dilimi */
+.dilim-ekmek{clip-path:none;aspect-ratio:1/1.02;width:40%;bottom:14%;border-radius:46% 46% 12% 12%/52% 52% 12% 12%;
+  background:radial-gradient(circle at 35% 45%,rgba(150,100,55,.16) 0 1.5px,transparent 2.5px) 0 0/13px 12px,
+             radial-gradient(ellipse 58% 56% at 50% 56%,#F8EBCF 0 86%,var(--r) 91%);
+  box-shadow:inset 0 0 0 4px var(--r)}
+.rz-sayfa{--rzs-zemin:var(--krema);--rzs-metin:var(--kakao);--rzs-ust-metin:var(--ahududu)}
+
+/* =====================================================================
+   İMZA (fırın): fırından çıkış. Somun hamur gibi kabarıp şekil alır, simit
+   yuvarlanarak gelir, sıcak ekmeğin üstünden buhar tüter (ekran dışında durur).
+   Pastanenin kat montajı burada yok; hareket fiili "kabarır".
+   ===================================================================== */
+.somun{transform-origin:50% 100%}
+.ekmek-buhar{position:absolute;left:8%;bottom:56%;width:60%;height:60%;pointer-events:none}
+.ekmek-buhar i{position:absolute;bottom:0;width:34%;aspect-ratio:1/1.6;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.75),rgba(255,255,255,0) 68%);opacity:0}
+.ekmek-buhar i:nth-child(1){left:6%}.ekmek-buhar i:nth-child(2){left:34%}.ekmek-buhar i:nth-child(3){left:62%}
+@media (prefers-reduced-motion:no-preference){
+  .somun{animation:kabar 1.3s .25s var(--e-cik) backwards}
+  .simit{animation:yuvarlan 1.1s .55s var(--e-cik) backwards}
+  .ekmek-buhar i{animation:ekmek-buhar 4.2s ease-out infinite;animation-delay:calc(1.6s + var(--b,0s))}
+  .ekmek-buhar i:nth-child(2){--b:1.4s}.ekmek-buhar i:nth-child(3){--b:2.8s}
+  .pasta .kat,.pasta .mum{animation:none}
+}
+@keyframes kabar{0%{opacity:0;transform:scale(.7,.45)}60%{opacity:1;transform:scale(1.03,1.06)}100%{transform:none}}
+@keyframes yuvarlan{from{opacity:0;translate:160% 10%;rotate:280deg}}
+@keyframes ekmek-buhar{0%{opacity:0;transform:translateY(10%) scale(.7)}30%{opacity:.8}100%{opacity:0;transform:translateY(-70%) scale(1.3)}}
+.az-guc .ekmek-buhar{display:none}

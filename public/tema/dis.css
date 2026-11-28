@@ -1,0 +1,129 @@
+/* ---- dis teması: diş kliniği ----
+   Hero'da üst çene diş şeması (FDI numaraları). Derin çam yeşili zemin,
+   mine beyazı dişler, nane yüzeyler, diş eti pembesi küçük vurgu. */
+:root{
+  --derin:#134E4A;    /* derin çam yeşili — ana zemin */
+  --derin-2:#1B625D;
+  --nane:#DCEFE7;     /* nane — açık yüzey */
+  --mine:#FBFCFA;     /* diş minesi — sayfa zemini */
+  --dis-eti:#E7A39B;  /* diş eti pembesi — küçük vurgu */
+  --murekkep:#0F2E2C;
+  --odak:#E7A39B;
+}
+body{font-family:"Inter",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--murekkep);background:var(--mine)}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05}
+h2{font-size:clamp(2rem,6.5vw,3rem);color:var(--derin)}
+
+.ust{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.95rem clamp(1.25rem,5vw,4rem);background:var(--mine);border-bottom:1px solid #dde9e4}
+.marka{display:inline-flex;align-items:center;gap:.5rem;font-family:"Young Serif",serif;font-size:1.25rem;text-decoration:none;color:var(--derin)}
+.ust nav{display:none;gap:1.75rem;font-weight:500}
+.ust nav a{text-decoration:none}
+
+.ust-tel{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:700;color:var(--derin)}
+.ust-tel span:last-child{display:none}
+@media(min-width:820px){.ust nav{display:flex}.ust-tel span:last-child{display:inline}}
+
+.hero{background:var(--derin);color:var(--mine);display:grid;gap:2.5rem;padding:3rem clamp(1.25rem,5vw,4rem) 3.5rem;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;padding-top:4.5rem;padding-bottom:4.5rem;column-gap:3rem}}
+.rozet{color:var(--nane);font-size:.95rem}
+.rozet .puan-yildiz{color:#F2C14E}
+.hero h1{display:flex;flex-direction:column;margin:1.2rem 0 1.25rem}
+.h1-ad{font-size:clamp(3.4rem,12vw,7rem);letter-spacing:-.02em;line-height:.95}
+.h1-alt{font-family:"Inter",sans-serif;font-size:clamp(1rem,3vw,1.25rem);font-weight:500;color:var(--nane);margin-top:.85rem}
+.slogan{font-size:1.15rem;max-width:44ch;color:#d3e7df}
+.butonlar{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;padding:.75rem 1.4rem;border-radius:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s}
+.btn-mine{background:var(--mine);color:var(--derin)}
+.btn-mine:hover{background:var(--nane)}
+.btn-cizgi{box-shadow:inset 0 0 0 2px rgba(251,252,250,.7);color:var(--mine)}
+.btn-cizgi:hover{background:rgba(255,255,255,.08)}
+.btn-derin{background:var(--derin);color:#fff}
+.btn-derin:hover{background:var(--derin-2)}
+.hero-durum{margin-top:1.4rem;font-size:.95rem;color:#d3e7df}
+.is-acik .durum-nokta{background:#86E3B0}
+.is-kapali .durum-nokta{background:var(--dis-eti)}
+
+/* diş şeması — sayfanın imzası */
+.sema-kap{width:100%;max-width:480px;justify-self:center;aspect-ratio:4/3}
+.sema-kap.has-gorsel{background:var(--gorsel) center/cover;border-radius:28px}
+.sema{width:100%;height:100%;overflow:visible}
+.sema-damak{fill:rgba(220,239,231,.06);stroke:rgba(220,239,231,.3);stroke-width:1.2;stroke-dasharray:3 5}
+.dis rect{fill:var(--mine);stroke:rgba(15,46,44,.35);stroke-width:1.2}
+.dis.isaretli rect{fill:var(--nane);stroke:var(--dis-eti);stroke-width:3}
+.sema-no{font-family:"Inter",sans-serif;font-size:11px;font-weight:600;fill:rgba(220,239,231,.6);font-variant-numeric:tabular-nums}
+
+.guven{list-style:none;margin:0;padding:1.1rem clamp(1.25rem,5vw,4rem);display:flex;flex-wrap:wrap;gap:.6rem 2rem;background:var(--nane);font-weight:600;color:var(--derin)}
+.guven li{display:inline-flex;align-items:center;gap:.45rem}
+
+.tedaviler{padding:4.5rem clamp(1.25rem,5vw,4rem)}
+.bolum-bas{max-width:62ch;margin-bottom:2.5rem}
+.bolum-bas p{margin-top:.9rem;color:#3e5d59}
+.tedavi-liste{display:grid;gap:2.5rem}
+@media(min-width:860px){.tedavi-liste{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:4rem}}
+.tedavi-grup h3{font-size:1.5rem;color:var(--derin)}
+.tedavi-grup h3::after{content:"";display:block;width:2.75rem;margin-top:.55rem;border-top:3px solid var(--dis-eti);border-radius:3px}
+.tedavi-grup ul{list-style:none;padding:0;margin:.75rem 0 0}
+.tedavi-grup li{padding:.9rem 0;border-bottom:1px solid #e1ece8}
+.tedavi-satir{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.tedavi-ad{font-weight:600}
+.tedavi-fiyat{font-family:"Young Serif",serif;white-space:nowrap}
+.tedavi-not{font-size:.92rem;color:#4f6c68;margin-top:.15rem}
+.tedavi-grup .rz-git{margin-top:.35rem;font-size:.9rem;font-weight:600;color:var(--derin-2)}
+
+.ekip{padding:4rem clamp(1.25rem,5vw,4rem);background:#fff;border-top:1px solid #e1ece8}
+.ekip-metin{max-width:62ch;margin:.9rem 0 1.75rem;color:#3e5d59}
+.ekip-liste{list-style:none;padding:0;margin:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.ekip-liste li{border-left:3px solid var(--dis-eti);padding:.25rem 0 .25rem 1rem}
+.ekip-liste b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:1.15rem;color:var(--derin)}
+.ekip-liste span{color:#4f6c68;font-size:.95rem}
+
+.randevu{display:grid;gap:2rem;padding:4.5rem clamp(1.25rem,5vw,4rem);background:var(--nane)}
+@media(min-width:960px){.randevu{grid-template-columns:.8fr 1.2fr;column-gap:4rem;align-items:start}}
+.randevu-metin p{margin-top:.9rem;max-width:42ch}
+.randevu-ek{font-size:.95rem;color:#3e5d59}
+.randevu-ek a{font-weight:700;color:var(--derin)}
+.randevu,.rz-sayfa{--rz-cizgi:#b9d6cb;--rz-zemin:var(--mine);--rz-secili:var(--derin);--rz-secili-metin:#fff;--rz-girdi-zemin:var(--mine);--rz-radius:12px}
+.randevu .rz,.rz-sayfa .rz{background:#fff;border-radius:22px;padding:clamp(1.25rem,4vw,2rem);box-shadow:0 1px 0 #c3ddd3}
+
+.konum{display:grid;gap:2rem;padding:4.5rem clamp(1.25rem,5vw,4rem)}
+@media(min-width:900px){.konum{grid-template-columns:.9fr 1.1fr;column-gap:3.5rem;align-items:start}}
+address{font-style:normal;display:flex;gap:.5rem;margin:1.25rem 0 .75rem}
+.durum-satir{font-weight:700}
+.konum .is-acik .durum-nokta{background:#1F8A5B}
+.konum .is-kapali .durum-nokta{background:#B23A48}
+.saatler li{border-bottom:1px solid #e1ece8}
+.saatler li.bugun{font-weight:700;color:var(--derin)}
+.bugun-etiket{font-size:.78rem;margin-left:.35rem;padding:.05rem .5rem;border-radius:999px;background:var(--nane);color:var(--derin)}
+.konum .btn{margin-top:1.5rem}
+.konum .harita{border-radius:22px}
+
+.alt{background:var(--murekkep);color:#c9ddd6;padding:3rem clamp(1.25rem,5vw,4rem);display:grid;gap:.4rem}
+.alt a{text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
+.alt-ad{font-family:"Young Serif",serif;font-size:1.6rem;color:#fff}
+.kucuk{font-size:.85rem;opacity:.7;margin-top:.75rem;max-width:70ch}
+.altbar{background:var(--mine);color:var(--derin);border-top:1px solid #dde9e4}
+.altbar a:nth-child(2){background:var(--derin);color:#fff}
+
+.rz-sayfa{--rzs-zemin:var(--nane);--rzs-metin:var(--murekkep);--rzs-ust-zemin:var(--derin);--rzs-ust-metin:var(--mine);--rzs-kart:transparent;--rzs-kart-pad:0;--rzs-baslik-font:"Young Serif",Georgia,serif}
+.rz-baslik{color:var(--derin);font-weight:400}
+
+/* =====================================================================
+   İMZA: sakin diş şeması. Damak çizgisi çizilir, dişler soldan sağa tek
+   tek, sessizce yerine oturur; işaretli dişin (16) çevresinde yavaş
+   nefes alan bir halka kalır. Abartı yok: kısa mesafe, yumuşak eğri.
+   Hareket fiili: "nefes gibi" — yavaş ve düzenli.
+   ===================================================================== */
+.dis rect{transform-box:fill-box;transform-origin:50% 50%}
+.isaret-halka{fill:none;stroke:var(--dis-eti);stroke-width:1.5;opacity:.5;transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){
+  .sema-damak{stroke-dashoffset:0;animation:damak-ciz 1.4s .2s var(--e-cik) backwards}
+  .dis rect{animation:dis-otur .6s var(--e-cik) backwards;animation-delay:calc(.35s + var(--t)*.05s)}
+  .isaret-halka{animation:nefes 4s 1.4s ease-in-out infinite}
+}
+@keyframes damak-ciz{from{opacity:0}}
+@keyframes dis-otur{from{opacity:0;scale:.8}}
+@keyframes nefes{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.18);opacity:.15}}
+@media (hover:hover) and (pointer:fine){
+  .tedavi-grup li{transition:translate .3s var(--e-cik)}
+  .tedavi-grup li:hover{translate:4px 0}
+}

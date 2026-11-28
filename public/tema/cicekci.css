@@ -1,0 +1,158 @@
+/* ---- cicekci teması ---- */
+:root{
+  --yaprak:#1F4D33;   /* koyu yaprak yeşili */
+  --yaprak-2:#2B6644;
+  --nane:#EAF4EE;     /* nane zemin */
+  --gul:#B8235F;      /* şakayık pembesi */
+  --kraft:#C8A27A;
+  --murekkep:#16261D;
+  --odak:#B8235F;
+}
+body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--murekkep);background:var(--nane)}
+h1,h2,h3{font-family:"Gelasio",Georgia,serif;font-weight:600;line-height:1.02;font-variation-settings:"SOFT" 100,"opsz" 120}
+h2{font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.015em}
+
+.teslim-serit{background:var(--gul);color:#fff;text-align:center;padding:.55rem 1rem;font-weight:600;font-size:.95rem}
+.teslim-serit b{font-variant-numeric:tabular-nums}
+.ust{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1.25rem,5vw,4rem)}
+.marka{font-family:"Gelasio",serif;font-style:italic;font-weight:600;font-size:1.6rem;text-decoration:none;color:var(--yaprak)}
+.ust nav{display:none;gap:1.75rem;font-weight:600}
+.ust nav a{text-decoration:none}
+.ust nav a:hover{color:var(--gul)}
+@media(min-width:760px){.ust nav{display:flex}}
+
+.hero{display:grid;gap:2rem;padding:1.5rem clamp(1.25rem,5vw,4rem) 4rem;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.25fr .75fr;padding-top:3rem}}
+.rozet{font-weight:600;color:var(--yaprak)}
+.rozet .puan-yildiz{color:#E0A100}
+.hero h1{font-size:clamp(4rem,18vw,9.5rem);font-style:italic;font-weight:500;letter-spacing:-.03em;color:var(--yaprak);margin:1rem 0 1rem;display:flex;flex-direction:column}
+.hero h1 small{font-family:"Source Sans 3",sans-serif;font-style:normal;font-size:clamp(1rem,3vw,1.25rem);font-weight:600;letter-spacing:.04em;color:var(--gul);margin-top:.5rem}
+.slogan{max-width:40ch;font-size:1.15rem}
+.butonlar{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:54px;padding:.75rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s}
+.btn-gul{background:var(--gul);color:#fff}
+.btn-gul:hover{background:#9a1c4f}
+.btn-yaprak{background:var(--yaprak);color:#fff}
+.btn-yaprak:hover{background:var(--yaprak-2)}
+.hero-durum{margin-top:1.25rem;font-weight:600;font-size:.95rem}
+.is-acik .durum-nokta{background:#2F9E44}
+.is-kapali .durum-nokta{background:var(--gul)}
+
+/* aynı gün mührü — sayfanın imzası */
+.muhur-kap{position:relative;width:min(70vw,340px);aspect-ratio:1;justify-self:center;border-radius:50%}
+.muhur-kap.has-gorsel{background:var(--gorsel) center/cover}
+.muhur-kap.has-gorsel .m-zemin{fill:transparent}
+.muhur-kap.has-gorsel .m-ic{fill:rgba(31,77,51,.85)}
+.muhur{width:100%;height:100%;animation:don 30s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+.m-zemin{fill:var(--yaprak)}
+.m-ic{fill:var(--nane)}
+.m-yazi{fill:#fff;font-family:"Source Sans 3",sans-serif;font-weight:700;font-size:15.5px;letter-spacing:2.2px}
+.muhur-orta{position:absolute;inset:0;display:grid!important;place-items:center;color:var(--gul);pointer-events:none}
+.muhur-orta svg{width:26%;height:26%;stroke-width:1.5}
+
+.buketler{background:#fff;padding:4rem clamp(1.25rem,5vw,4rem);border-radius:36px 36px 0 0}
+.bas{max-width:62ch;margin-bottom:2.25rem}
+.bas p{margin-top:.8rem;color:#43584b}
+.buket-liste{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem 1rem}
+@media(min-width:900px){.buket-liste{grid-template-columns:repeat(3,1fr);gap:2.25rem 1.75rem}}
+.buket{display:flex;flex-direction:column}
+.buket-gorsel{position:relative;aspect-ratio:4/5;border-radius:200px 200px 18px 18px;background:var(--nane);overflow:hidden;background-size:cover;background-position:center}
+.cicekler{position:absolute;left:50%;top:14%;width:70%;height:48%;transform:translateX(-50%)}
+.cicek{position:absolute;width:42%;aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle,var(--m,#F4C430) 0 16%,transparent 17%),
+    radial-gradient(circle at 50% 20%,var(--c) 0 21%,transparent 22%),
+    radial-gradient(circle at 80% 50%,var(--c) 0 21%,transparent 22%),
+    radial-gradient(circle at 50% 80%,var(--c) 0 21%,transparent 22%),
+    radial-gradient(circle at 20% 50%,var(--c) 0 21%,transparent 22%),
+    radial-gradient(circle at 29% 29%,var(--c) 0 21%,transparent 22%),
+    radial-gradient(circle at 71% 29%,var(--c) 0 21%,transparent 22%),
+    radial-gradient(circle at 71% 71%,var(--c) 0 21%,transparent 22%),
+    radial-gradient(circle at 29% 71%,var(--c) 0 21%,transparent 22%);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.cicek:nth-child(1){left:29%;top:0}
+.cicek:nth-child(2){left:2%;top:22%}
+.cicek:nth-child(3){left:56%;top:22%}
+.cicek:nth-child(4){left:16%;top:50%;width:36%}
+.cicek:nth-child(5){left:48%;top:52%;width:36%}
+.yesil{position:absolute;left:50%;top:50%;width:62%;height:40%;transform:translateX(-50%);background:
+  radial-gradient(ellipse 20% 45% at 10% 30%,#4E8F5E 0 98%,transparent 100%),
+  radial-gradient(ellipse 20% 45% at 90% 30%,#3E7A4E 0 98%,transparent 100%),
+  repeating-linear-gradient(90deg,transparent 0 18%,#3E7A4E 18% 20%)}
+.sargi{position:absolute;left:50%;bottom:0;width:56%;height:46%;transform:translateX(-50%);background:linear-gradient(100deg,var(--kraft),#dcbc96 50%,var(--kraft));clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
+.sargi::after{content:"";position:absolute;left:0;right:0;top:22%;height:10%;background:var(--gul)}
+.buket h3{font-size:1.25rem;margin-top:.85rem;line-height:1.15}
+.buket p{font-size:.9rem;color:#43584b;margin-top:.15rem}
+.buket-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.5rem}
+.buket .f{font-weight:700;color:var(--gul);font-size:1.1rem}
+.buket button{border:0;background:var(--yaprak);color:#fff;font-weight:700;padding:.55rem 1rem;border-radius:999px;cursor:pointer;min-height:42px}
+.buket button:hover{background:var(--yaprak-2)}
+
+.siparis{background:var(--yaprak);color:#fff;padding:4rem clamp(1.25rem,5vw,4rem);display:grid;gap:2.5rem}
+@media(min-width:960px){.siparis{grid-template-columns:.8fr 1.2fr;column-gap:4rem;align-items:start}}
+.sip-metin p{margin:.9rem 0 1.5rem;color:#d6e8dc;max-width:40ch}
+.teslim-liste{list-style:none;padding:0;display:grid;gap:.7rem}
+.teslim-liste li{display:flex;gap:.6rem;align-items:flex-start}
+.teslim-liste [data-icon]{color:#F4A6BD;margin-top:.15em}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:#fff;color:var(--murekkep);padding:clamp(1.25rem,4vw,2rem);border-radius:24px}
+.form .genis{grid-column:1/-1}
+.form label{display:grid;gap:.35rem;font-weight:700;font-size:.95rem}
+.ops{font-weight:400;color:#5d7064;font-size:.85rem}
+.form input,.form select,.form textarea{width:100%;min-height:50px;padding:.6rem .85rem;border-radius:12px;border:1.5px solid #c9dccf;background:#f7fbf8;font-weight:400}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gul)}
+@media(max-width:480px){.form{grid-template-columns:1fr}}
+
+.konum{display:grid;gap:2rem;padding:4rem clamp(1.25rem,5vw,4rem)}
+@media(min-width:900px){.konum{grid-template-columns:.9fr 1.1fr;column-gap:3.5rem;align-items:start}}
+address{font-style:normal;display:flex;gap:.5rem;margin:1.25rem 0 .75rem}
+.durum-satir{font-weight:700}
+.saatler li{border-bottom:1px solid #cfe2d5}
+.saatler li.bugun{color:var(--gul);font-weight:700}
+.bugun-etiket{font-size:.8rem;margin-left:.3rem}
+.konum .btn{margin-top:1.5rem}
+.konum .harita{border-radius:200px 200px 20px 20px;aspect-ratio:4/5;max-height:560px}
+@media(min-width:900px){.konum .harita{aspect-ratio:1}}
+
+.alt{background:var(--murekkep);color:#cfe2d5;padding:3rem clamp(1.25rem,5vw,4rem);display:grid;gap:.4rem}
+.alt a{text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
+.alt-ad{font-family:"Gelasio",serif;font-style:italic;font-size:1.8rem;color:#fff}
+.kucuk{font-size:.85rem;opacity:.7;margin-top:.75rem}
+.altbar{background:#fff;color:var(--yaprak);border-top:1px solid #cfe2d5}
+.altbar a:nth-child(2){background:var(--gul);color:#fff}
+
+
+/* ---- site motoru ekleri: çiçekçi ---- */
+:root{--rz-cizgi:#c9dccf;--rz-zemin:#f7fbf8;--rz-secili:var(--gul);--rz-secili-metin:#fff;--rz-girdi-zemin:#f7fbf8;--rz-radius:12px}
+.form .rz-hata,.form .rz-kvkk{grid-column:1/-1}
+.siparis .rz-tamam{color:var(--murekkep)}
+.rz-sayfa{--rzs-zemin:var(--nane);--rzs-metin:var(--murekkep);--rzs-ust-zemin:var(--yaprak);--rzs-ust-metin:#fff;--rzs-kart:#fff;--rzs-kart-radius:24px;--rzs-baslik-font:"Gelasio",Georgia,serif}
+.rz-baslik{font-style:italic;color:var(--yaprak)}
+
+/* =====================================================================
+   İMZA: açan buket. Buket kartları ekrana girince önce yeşillik uzar,
+   sonra çiçekler tomurcuktan dönerek açar (her kartta biraz gecikmeli).
+   Hero'daki "aynı gün teslimat" mührü sayfa açılınca kâğıda basılır,
+   sonra ağır ağır döner. Hareket fiili: "tomurcuk gibi açılır".
+   ===================================================================== */
+.cicek{transform-origin:50% 50%}
+.yesil{transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .muhur-kap{animation:damga .75s .35s cubic-bezier(.2,1.5,.45,1) backwards}
+  .hz .buket-liste:not([data-acildi]) .cicek{opacity:0}
+  .hz .buket-liste[data-acildi] .yesil{animation:yesil-uza .8s var(--e-cik) backwards;animation-delay:calc(.15s + var(--i,0)*.1s)}
+  .hz .buket-liste[data-acildi] .cicek{animation:cicek-ac 1s var(--e-cik) backwards;animation-delay:calc(.35s + var(--i,0)*.1s + var(--j,0)*.09s)}
+  .cicek:nth-child(2){--j:1}.cicek:nth-child(3){--j:2}.cicek:nth-child(4){--j:3}.cicek:nth-child(5){--j:4}
+}
+@keyframes damga{0%{opacity:0;scale:1.4;rotate:-14deg}60%{opacity:1}}
+@keyframes yesil-uza{from{transform:translateX(-50%) scaleY(.2);opacity:0}}
+@keyframes cicek-ac{from{opacity:0;scale:.15;rotate:-70deg}}
+@media (hover:hover) and (pointer:fine){
+  .buket-gorsel{transition:scale .5s var(--e-cik)}
+  .buket:hover .buket-gorsel{scale:1.02}
+  .cicek{transition:rotate .8s var(--e-cik),scale .6s var(--e-cik)}
+  .buket:hover .cicek{rotate:18deg}
+  .buket:hover .cicek:nth-child(even){rotate:-14deg}
+  .buket button{transition:background-color .2s,scale .15s var(--e-cik)}
+  .buket button:active{scale:.96}
+}

@@ -1,0 +1,14 @@
+# bağımlılıklar
+node_modules/
+# build çıktıları
+.next/
+out/
+# ortam değişkenleri (anahtarlar)
+.env
+.env.local
+.env.*.local
+# diğer
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+npm-debug.log*
