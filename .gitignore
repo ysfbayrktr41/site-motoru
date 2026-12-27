@@ -13,3 +13,6 @@ out-vitrin/
 .DS_Store
 Thumbs.db
 npm-debug.log*
+# test çıktıları
+test-results/
+playwright-report/

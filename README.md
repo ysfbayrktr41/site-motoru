@@ -78,6 +78,18 @@ npm run dev
 
 Tarayıcıda `http://localhost:3000` (site), `/randevu/` ve `/panel/` adreslerini açın. Müşteriye göstermek için demo modunda bile build alıp yükleyebilirsiniz, ama gerçek kullanımda Supabase şarttır: demo modunda müşterinin randevuları işletme sahibine ulaşmaz.
 
+### Otomatik testler
+
+Playwright testleri canlı demonun derlenmiş halini gerçek tarayıcıda dener: müşteri randevu alır, işletme panelden onaylar, aynı saati isteyen fazla müşteri geri çevrilir, kodla iptal edilen saat yeniden açılır. GitHub'da her gönderimde çalışır; test geçmezse demo yayınlanmaz.
+
+```bash
+npm run vitrin
+npx playwright install chromium
+npm test
+```
+
+Bilgisayardaki Edge ya da Chrome ile çalıştırmak için ikinci satırı atlayıp `PW_CHANNEL` değişkenini `msedge` ya da `chrome` yapın. Testler demo modunu dener; Supabase tarafındaki kurallar (`schema.sql`) bu testlerin kapsamında değildir.
+
 Gereken: [Node.js](https://nodejs.org) 18.18 veya üstü (20 ya da 22 LTS önerilir).
 
 ---

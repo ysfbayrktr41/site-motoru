@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "ornek": "node scripts/ornek-sec.mjs",
     "vitrin": "node scripts/vitrin.mjs",
-    "onizle": "npx --yes serve@14.2.4 out"
+    "onizle": "npx --yes serve@14.2.4 out",
+    "test": "playwright test"
   },
   "dependencies": {
     "next": "^15.5.29",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "22.18.0",
     "@types/react": "19.1.12",
     "@types/react-dom": "19.1.9",
