@@ -3,6 +3,7 @@ node_modules/
 # build çıktıları
 .next/
 out/
+out-vitrin/
 # ortam değişkenleri (anahtarlar)
 .env
 .env.local

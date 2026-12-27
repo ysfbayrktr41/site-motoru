@@ -1,6 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from "react";
+import { telHref, waHref } from "../lib/bicim";
 import { useSite } from "./SiteBaglam";
 
 /*
@@ -25,7 +26,6 @@ function YerTutucu({ yer }: { yer: RefObject<HTMLDivElement | null> }) {
     const t = window.setTimeout(() => setGecikti(true), BEKLEME_SINIRI_MS);
     return () => window.clearTimeout(t);
   }, []);
-  const tel = S.telefon.replace(/\s+/g, "");
   return (
     <div className="rz rz-yer" ref={yer} aria-busy={!gecikti}>
       {!gecikti ? (
@@ -34,11 +34,11 @@ function YerTutucu({ yer }: { yer: RefObject<HTMLDivElement | null> }) {
         <div className="rz-yedek">
           <p className="rz-bilgi">Takvim şu an açılmadı. Telefonla ya da WhatsApp&apos;tan randevu alabilirsiniz.</p>
           <p>
-            <a className="btn btn-cizgi-koyu" href={`tel:${tel}`}>Ara: {S.telefon}</a>
+            <a className="btn btn-cizgi-koyu" href={telHref(S.telefon)}>Ara: {S.telefon}</a>
             {S.whatsapp && (
               <>
                 {" "}
-                <a className="btn btn-cizgi-koyu" href={`https://wa.me/${S.whatsapp}`} target="_blank" rel="noopener">
+                <a className="btn btn-cizgi-koyu" href={waHref(S)} target="_blank" rel="noopener">
                   WhatsApp
                 </a>
               </>

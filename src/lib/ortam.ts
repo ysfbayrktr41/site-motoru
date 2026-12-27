@@ -9,6 +9,9 @@ export const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 export const BUILD_NO = process.env.NEXT_PUBLIC_BUILD_NO || "1";
 
+/** Herkese açık vitrin demosunun kök adresi (scripts/vitrin.mjs doldurur). Doluyken örnek numaralara arama / WhatsApp açılmaz. */
+export const VITRIN = (process.env.NEXT_PUBLIC_VITRIN || "").replace(/\/+$/, "");
+
 /** Site içi link: yol("/randevu/") → "/alt-klasor/randevu/" */
 export const yol = (p: string) => BASE_PATH + p;
 

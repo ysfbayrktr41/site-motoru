@@ -177,9 +177,13 @@ export default function Panel() {
     }, YENILEME_MS);
     const gorununce = () => document.visibilityState === "visible" && kayitlariGetir(site);
     document.addEventListener("visibilitychange", gorununce);
+    // Demo: site başka bir sekmede ya da vitrinde yan yana açıksa gelen talep hemen görünsün
+    const depoDegisti = () => kayitlariGetir(site);
+    if (veri.demo) window.addEventListener("storage", depoDegisti);
     return () => {
       window.clearInterval(t);
       document.removeEventListener("visibilitychange", gorununce);
+      window.removeEventListener("storage", depoDegisti);
     };
   }, [site, kayitlariGetir, oturumDustu]);
 

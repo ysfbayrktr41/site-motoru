@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Live demo of Site Motoru: book as a customer and confirm it in the owner panel.">
+<title>Site Motoru: live demo</title>
+<link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-dukkan="salon">
+<header class="ust">
+  <span class="marka">Site Motoru</span>
+  <nav aria-label="Project links">
+    <a href="#how">How it works</a>
+    <a href="https://github.com/ysfbayrktr41/site-motoru">Source code</a>
+  </nav>
+</header>
+
+<main>
+  <section class="sahne" aria-labelledby="baslik">
+    <div class="anlatim">
+      <h1 id="baslik">One codebase. <span class="simdi">Right now, <span data-yazi="ad">a hair salon</span>.</span></h1>
+      <p class="giris">It builds websites for small local businesses, with online booking or ordering and a panel for the owner.</p>
+
+      <div class="secici" role="group" aria-label="Choose a business">
+        <button type="button" data-sec="salon" aria-pressed="true">Hair salon</button>
+        <button type="button" data-sec="cafe" aria-pressed="false">Café</button>
+        <button type="button" data-sec="bakery" aria-pressed="false">Bakery</button>
+      </div>
+
+      <div class="deneme">
+        <h2>Try it</h2>
+        <ol>
+          <li data-adim="1"><span data-yazi="adim1"></span></li>
+          <li data-adim="2"><span data-yazi="adim2"></span></li>
+        </ol>
+        <p class="durum" role="status" data-durum></p>
+        <button type="button" class="sifirla" data-sifirla>Start over</button>
+      </div>
+    </div>
+
+    <figure class="telefon">
+      <figcaption>Customer’s phone <a data-link="musteri" href="salon/randevu/">Open full page</a></figcaption>
+      <a class="gorsel" data-link="musteri" href="salon/randevu/"><img src="img/salon.webp" width="720" height="480" alt="The website customers see"></a>
+      <iframe data-cerceve="musteri" title="Customer’s phone: booking page"></iframe>
+    </figure>
+
+    <figure class="panel">
+      <figcaption>Owner’s panel <a data-link="panel" href="salon/panel/">Open full page</a></figcaption>
+      <iframe data-cerceve="panel" title="Owner’s panel: incoming bookings"></iframe>
+    </figure>
+  </section>
+
+  <section class="nasil" id="how" aria-labelledby="nasil-baslik">
+    <h2 id="nasil-baslik">What happens when two people want the same time?</h2>
+    <div class="cift">
+      <div>
+        <p>In a customer installation, bookings go to PostgreSQL. A lock makes requests for the same day wait their turn, and a constraint refuses any overlap that still gets through. The second customer sees that the time was just taken and gets the nearest free ones.</p>
+        <p>This demo has no server. It keeps its data in your browser, which is why the phone and the panel can talk to each other here.</p>
+      </div>
+      <figure class="kod">
+        <pre tabindex="0"><code><span class="y">-- queue requests for the same business and day</span>
+perform pg_advisory_xact_lock(
+  hashtextextended(v_site.id::text || p_tarih::text, 0));
+
+<span class="y">-- two active bookings can never overlap</span>
+add constraint randevu_cakisma_yok
+exclude using gist (
+  site_id with =, kaynak_no with =, aralik with &amp;&amp;)
+where (durum &lt;&gt; 'iptal');</code></pre>
+        <figcaption>From <a href="https://github.com/ysfbayrktr41/site-motoru/blob/main/supabase/schema.sql">supabase/schema.sql</a></figcaption>
+      </figure>
+    </div>
+
+    <dl class="kararlar">
+      <div><dt>One database, many businesses</dt><dd>Row-level security keeps every owner inside their own bookings, orders and content.</dd></div>
+      <div><dt>No server to maintain</dt><dd>Each site is exported as static files, so it runs on the cheap hosting these businesses already have.</dd></div>
+      <div><dt>Twelve kinds of business</dt><dd>A settings file picks the theme and the kind of booking. Only the chosen theme is sent to the browser.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="alt">
+  <p>Designed and built by <a href="https://github.com/ysfbayrktr41">Yusuf Bayraktar</a>. The businesses, people and prices are fictional.</p>
+</footer>
+<script src="vitrin.js" defer></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 import type { Fiyat, Icerik } from "../tipler";
+import { VITRIN } from "./ortam";
 
 /* Biçimlendirme ve link yardımcıları (şablonlardaki "SİTE MOTORU"nun karşılığı) */
 
@@ -7,9 +8,13 @@ export const SCHEMA_GUN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday
 
 export const rakam = (v: unknown) => String(v ?? "").replace(/\D/g, "");
 
-export const telHref = (tel: string) => "tel:" + String(tel || "").replace(/[^\d+]/g, "");
+// Vitrin demosundaki numaralar uydurmadır; gerçek birine ait olabilecekleri için arama / mesaj yerine açıklama sayfası açılır
+const VITRIN_ILETISIM = VITRIN ? VITRIN + "/contact-disabled.html" : "";
+
+export const telHref = (tel: string) => VITRIN_ILETISIM || "tel:" + String(tel || "").replace(/[^\d+]/g, "");
 
 export function waHref(S: Pick<Icerik, "whatsapp" | "whatsappMesaj" | "ad">, mesaj?: string) {
+  if (VITRIN_ILETISIM) return VITRIN_ILETISIM;
   return (
     "https://wa.me/" +
     rakam(S.whatsapp) +
@@ -20,6 +25,7 @@ export function waHref(S: Pick<Icerik, "whatsapp" | "whatsappMesaj" | "ad">, mes
 
 /** Müşterinin telefonuna WhatsApp linki (panelden onay mesajı için) */
 export function waMusteri(telefon: string, mesaj: string) {
+  if (VITRIN_ILETISIM) return VITRIN_ILETISIM;
   let r = telefonNormal(telefon);
   if (r.length === 10) r = "90" + r;
   return "https://wa.me/" + r + "?text=" + encodeURIComponent(mesaj);

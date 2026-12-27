@@ -2,6 +2,8 @@
 
 **One codebase that generates fast, statically exported websites for small local businesses (hair salons, barbers, cafés, restaurants, bakeries, real estate, dental and veterinary clinics…), each with online booking or ordering and an owner admin panel.**
 
+**[Live demo](https://ysfbayrktr41.github.io/site-motoru/)**: a hair salon, a café and a bakery built from this code. No sign-up; data stays in your browser.
+
 - **Stack:** Next.js 15 (static export) · React 19 · TypeScript · Supabase (Postgres, Auth, Storage)
 - **Multi-tenant by design:** a single Supabase project serves every business; row-level security (18 RLS policies) and `security definer` RPCs ensure each owner only sees their own bookings and orders, while the public site can only call narrow functions such as `randevu_olustur` (create booking).
 - **Booking engine:** slot capacity, per-staff scheduling, minimum notice, cancellation by code, daily order capacity with advisory locks against double booking.

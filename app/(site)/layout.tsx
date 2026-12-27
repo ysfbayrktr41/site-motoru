@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { KATEGORILER } from "../../src/kategoriler";
-import { BASE_PATH, BUILD_NO, DEMO } from "../../src/lib/ortam";
+import { BASE_PATH, BUILD_NO, DEMO, VITRIN } from "../../src/lib/ortam";
 import { SITE } from "../../src/site";
 import { SiteSaglayici } from "../../src/bilesenler/SiteBaglam";
 import Hareket from "../../src/bilesenler/Hareket";
@@ -31,7 +31,15 @@ export default function SiteDuzeni({ children }: { children: ReactNode }) {
             padding: "6px 12px",
           }}
         >
-          Tanıtım örneğidir · fiyat, saat ve içerikler örnek amaçlıdır; randevular salona iletilmez.
+          {VITRIN ? (
+            <span lang="en">
+              Demo of a fictional business. Bookings stay in your browser.{" "}
+              <a href={`${VITRIN}/`} target="_top" style={{ color: "#fff" }}>All demos</a>{" · "}
+              <a href={`${BASE_PATH}/panel/`} target="_top" style={{ color: "#fff" }}>Owner panel</a>
+            </span>
+          ) : (
+            "Tanıtım örneğidir · fiyat, saat ve içerikler örnek amaçlıdır; randevular salona iletilmez."
+          )}
         </div>
       )}
       <SiteSaglayici>{children}</SiteSaglayici>
